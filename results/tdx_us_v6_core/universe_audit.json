@@ -1,0 +1,9 @@
+{
+  "version": "v6_core_quality_liquidity",
+  "input": "results\\tdx_us_v5_full_universe\\universe.csv",
+  "input_stocks": 2962,
+  "selected_stocks": 2214,
+  "min_bars": 500,
+  "min_median_dollar_volume_20d": 10000000.0,
+  "unknown_sector_count": 1515
+}
