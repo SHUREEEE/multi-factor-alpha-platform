@@ -1,0 +1,20 @@
+{
+  "source": "F:\\programs\\new_tdx",
+  "latest_date": "20260717",
+  "non_etf_block_candidates": 4043,
+  "explicit_etf_symbols_excluded": 1426,
+  "accepted": 2962,
+  "known_sector": 806,
+  "filters": {
+    "min_bars": 252,
+    "min_price": 1.0,
+    "min_median_dollar_volume_20d": 1000000.0
+  },
+  "rejected": {
+    "missing_file": 1,
+    "short_history": 425,
+    "stale": 6,
+    "low_price": 167,
+    "illiquid": 482
+  }
+}

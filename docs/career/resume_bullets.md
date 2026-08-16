@@ -13,7 +13,8 @@ Use one version depending on the role. Keep the project title consistent:
   alpha.
 - Added fail-closed attribution safeguards: the reporting path refuses to
   publish Barra-style WLS attribution without a valid positive market-cap
-  panel, with equal-cap fallback reserved for smoke tests only.
+  panel, while a 416-name market-cap-ready subset supports no-fallback
+  attribution with real `market_cap` inputs.
 - Documented attribution quarantine and narrative pivot decisions through
   ADR-style research records, separating valid diagnostics from unsupported
   production claims.
@@ -53,9 +54,9 @@ Use one version depending on the role. Keep the project title consistent:
 - Traced the primary performance leak to Pillar 5 portfolio construction,
   where gross PnL of 1.055 fell to net PnL of 0.595 after trading frictions and
   aggressive neutralization.
-- Defined a v2 roadmap with real market-cap restoration, leave-one-out factor
-  ablations, no-trade bands, turnover penalties, and regime-aware factor
-  weighting.
+- Defined a V5 portfolio-construction roadmap focused on turnover penalties,
+  no-trade bands, softer neutralization, signal-decay-aware holding periods,
+  transaction-cost-aware optimization, and `week_52_high` ablation promotion.
 - Built a v4 candidate layer that passed local acceptance gates while preserving
   a hard launch blocker on real PB borrow-feed readiness.
 - Evaluated V4 with train-window parameter selection and next-year test windows,

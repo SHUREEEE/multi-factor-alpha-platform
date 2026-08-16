@@ -1,0 +1,23 @@
+{
+  "asof": "2024-12-31",
+  "borrow_feed": "data\\raw\\pb_borrow_current.parquet",
+  "dry_run_exit_code": null,
+  "failures": [
+    "PB_FEED_STRICT_VALIDATION_FAIL",
+    "PB_SOURCE_MANIFEST_INVALID"
+  ],
+  "feed_validation": {
+    "pass_fail": false,
+    "reason": "[Errno 2] No such file or directory: 'data\\\\raw\\\\pb_borrow_current.parquet'"
+  },
+  "ingestion_manifest": "results\\real_pb_launch_evidence\\pb_ingestion_manifest.json",
+  "real_source_attested": false,
+  "reason": "PB_FEED_STRICT_VALIDATION_FAIL,PB_SOURCE_MANIFEST_INVALID",
+  "source_validation": {
+    "pass_fail": false,
+    "reason": "results\\real_pb_launch_evidence\\pb_ingestion_manifest.json"
+  },
+  "status": "BLOCKED",
+  "synthetic_borrow_used": false,
+  "workflow": "real_pb_launch_evidence"
+}

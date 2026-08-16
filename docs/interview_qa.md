@@ -85,7 +85,7 @@ counterintuitive. Idiosyncratic volatility and realized volatility showed weak
 or reversed premia, consistent with a regime where high-volatility growth names
 outperformed. That matters because the final portfolio cannot be defended by
 saying "these are standard factors." The sample-specific behavior has to be
-measured, and v2 should ablate the low-volatility inputs carefully.
+measured, and the next optimizer loop should ablate weak or regime-sensitive inputs carefully.
 
 ## Q7: What is the difference between IC and Fama-MacBeth here?
 
@@ -122,8 +122,9 @@ factor sort. In v1, however, this layer is also where a lot of value is lost.
 Gross PnL sums to 1.055 while net PnL sums to 0.595, and annual turnover is
 85.6x/year. That points to neutralization and daily re-solving as too
 aggressive. The correct interpretation is not "remove risk controls"; it is
-"make risk controls turnover-aware." v2 should introduce no-trade bands,
-turnover penalties, and softer neutralization targets.
+"make risk controls turnover-aware." V5 compared no-trade bands, turnover
+penalties, softer neutralization targets, and cost-aware objectives. It reduced
+turnover, but the best-Sharpe and lowest-drag scenarios were different.
 
 ## Q10: How do transaction costs enter the backtest?
 
@@ -201,24 +202,28 @@ market-cap panel is not available. I would use the 416-name restored subset for
 publishable no-fallback attribution and avoid presenting it as full-universe
 attribution. The broader finding is still useful. Attribution frameworks exist
 to surface exactly this kind of problem: the value-add was not where I
-initially thought it was. v2 should continue with factor ablation and reduced
-neutralization intensity.
+initially thought it was. V5 continued with optimizer-level factor ablation and
+reduced neutralization intensity, producing an explicit Sharpe-versus-drag
+tradeoff rather than a live-readiness claim.
 
-## Q16: Walk me through how you would fix this in v2.
+## Q16: Walk me through the next fix after v2 and v4.
 
-First, I restored a real daily market-cap path from SEC shares outstanding
-times adjusted price and reran sqrt(market_cap) weighted attribution without
-fallback on a market-cap-ready subset. Next, I would add a more complete
-historical fundamentals vendor so the full universe clears the same contract.
-Second, I would run leave-one-out ablations over
-the six active price factors to find which inputs are value-destroying,
-especially idiosyncratic volatility, realized volatility, and 52-week-high
-exposure. Third, I would reduce Pillar 5 neutralization intensity with
-turnover penalties and no-trade bands, because current implementation drag is
-about 0.46 cumulative return points. Fourth, I would test regime-aware factor
-weighting so low-volatility signals are not forced into the same allocation in
-growth-led and defensive regimes. The goal is not curve fitting; it is
-identifying which layer actually leaks value.
+First, I would treat V5 as a portfolio-construction upgrade, not a search for a
+prettier backtest. The main evidence is implementation drag: gross PnL sums to
+1.055 while net PnL sums to 0.595. I would compare turnover penalties,
+no-trade bands, softer neutralization, signal-decay-aware holding periods, and
+transaction-cost-aware objective terms.
+
+Second, I would promote factor ablation into the optimizer loop. `week_52_high`
+is the clearest candidate because dropping it improves no-cost combination
+Sharpe by 0.07, but I would test keep, drop, down-weight, and orthogonalized
+versions after costs.
+
+Third, I would keep attribution claims bounded: use the 416-name
+market-cap-ready subset for no-fallback attribution and add a fuller historical
+fundamentals vendor before publishing full 516-name Barra-style attribution.
+Finally, I would keep live-readiness blocked until the real PB borrow feed,
+freshness checks, schema validation, and dry-run evidence pass.
 
 ## Q17: What changed from v1 to v4?
 
@@ -286,3 +291,96 @@ For a risk or portfolio implementation role, I would emphasize attribution
 discipline, implementation drag, turnover-aware construction, sector/beta
 constraints, capacity and borrow controls, drawdown halts, kill-switch runbooks,
 and the refusal to claim launch readiness from Sharpe alone.
+
+## Q21: Why not run market-cap attribution on all 516 names?
+
+Because the full 516-name universe does not yet have complete positive
+market-cap coverage. Barra-style attribution depends on market-cap-weighted
+cross-sectional regressions, so publishing full-universe attribution with
+missing market caps would create false precision. The system fails closed
+instead of silently replacing missing market caps with equal weights.
+
+The current publishable claim is narrower and stronger: the project restores
+no-fallback attribution for a 416-name market-cap-ready subset with real
+`market_cap` inputs. I would frame that as engineering discipline, not as a
+weakness to hide. The full 516-name attribution should wait until a more
+complete historical fundamentals vendor clears the coverage contract.
+
+## Q22: What would you say if an interviewer asks whether this is a profitable strategy?
+
+I would not lead with that claim. The stronger and more honest answer is that
+I built a research platform and used it to diagnose why the first strategy was
+not investable. V1 has weak net performance: Sharpe 0.39, annual turnover
+85.6x, and max drawdown -26.19%. That is not a launchable strategy.
+
+The project is still valuable because it shows the full research loop: factor
+validation, gross/net separation, implementation-drag diagnosis, fail-closed
+attribution, v4 engineering controls, and a clear roadmap for what must change
+before the strategy deserves production language.
+
+## Q23: Why is portfolio construction the next highest-value improvement?
+
+Because the main leak is no longer just whether a signal exists. Gross PnL sums
+to 1.055 while net PnL sums to 0.595, so about 0.46 cumulative return points are
+lost in construction and trading. That points to turnover, neutralization,
+transaction costs, and rebalance design as the binding constraints.
+
+V5 completed the turnover-penalty, no-trade-band, softer-neutralization, and
+transaction-cost-aware comparisons. The selected scenario reached 0.3245 net
+Sharpe, while the low-turnover alternative reduced drag to 0.3909. The next
+research step is deeper signal-decay and regime testing; the next launch step is
+an attested real PB feed. The acceptance bar remains net performance with
+explainable risk, capacity, borrow, beta, and sector controls.
+
+## Q24: What would you do with `week_52_high`?
+
+I treat it as an active research decision rather than a vague roadmap note.
+The initial ablation found that dropping `week_52_high` improved no-cost
+combination Sharpe by 0.07. V5 then tested keep, drop, half-weight, and
+momentum-orthogonalized versions inside the optimizer loop.
+
+The result is conditional: orthogonalization has the highest V5 net Sharpe,
+while dropping the factor in the softer low-turnover scenario produces the
+lowest turnover and implementation drag. The interview framing is that I
+isolated an intuitive but overlapping factor and let cost-aware portfolio
+evidence determine its treatment instead of keeping or deleting it by name.
+
+## Q25: How would you explain the economic intuition behind the factors?
+
+I would not say the factors work just because they are standard. I would start
+from the economic hypothesis, then test whether the factor survives decay,
+correlation, orthogonalization, OOS windows, and trading costs.
+
+For example, short-term reversal can be explained by temporary price pressure
+and overreaction, but it can fail in strong momentum regimes and can be costly
+because it turns over quickly. Momentum can be explained by underreaction and
+slow information diffusion, but it can crash during sharp reversals or hide
+sector rotation. `week_52_high` is intuitive as a trend or anchoring signal,
+but in this project it overlaps with momentum and weakens the current no-cost
+combination, so it needs optimizer-level review.
+
+The dedicated note is `docs/factor_economic_intuition.md`; the practice drill is `docs/career/pure_qr_interview_drill.md`.
+
+## Q26: How should the optimizer handle signal conflict?
+
+First, measure conflict through factor correlations, PCA, and orthogonalized
+factor tests. Second, avoid double-counting highly correlated signals such as
+idiosyncratic volatility and realized volatility. Third, use signal half-life
+and cost estimates to decide how aggressively each factor should trade.
+Finally, judge the decision by net portfolio contribution, not just standalone
+IC or no-cost Sharpe.
+
+In V5, that means testing correlated-factor penalties, orthogonalized
+`week_52_high`, turnover penalties, no-trade bands, and cost-aware objective
+terms inside the optimizer.
+
+## Q27: Why should the final portfolio earn alpha after realistic costs?
+
+I would not assume it should. The whole point of the project is to test that
+question. V1 shows the problem clearly: gross PnL sums to 1.055 while net PnL
+sums to 0.595, so about 0.46 cumulative return points are lost to construction
+and trading. V5 is designed to test whether turnover-aware and cost-aware
+construction can preserve enough signal after costs.
+
+If the V5 net results do not improve while risk controls remain bounded, then
+the honest conclusion is that the current signal is still not investable.

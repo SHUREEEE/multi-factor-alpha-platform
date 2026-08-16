@@ -14,9 +14,10 @@ diagnostic was that gross PnL summed to about 1.055 while net PnL summed to
 0.595.
 
 **Result:** The platform surfaced about 0.46 cumulative implementation drag.
-That changed the v2 plan: instead of blindly adding more factors, the next
-work should target Pillar 5 with no-trade bands, turnover penalties, softer
-neutralization, and factor ablations.
+That motivated V5 to target Pillar 5 with no-trade bands, turnover penalties,
+softer neutralization, and cost-aware optimization. The completed run improved
+its explicit-cost baseline, but the highest-Sharpe and lowest-drag scenarios
+differ, so the strategy is still not presented as investable.
 
 ## Story B: Attribution Quarantine
 
@@ -35,7 +36,9 @@ as quarantined.
 **Result:** The project avoids overstating "Barra-style" attribution. This is
 a stronger interview story than pretending the attribution is production-ready:
 it shows that the system can block unsupported claims when the required data
-contract is not satisfied.
+contract is not satisfied. The restored publishable claim is deliberately
+bounded to the 416-name market-cap-ready subset, while the full 516-name
+universe remains coverage-gated.
 
 ## Story C: Narrative Pivot
 
@@ -51,7 +54,8 @@ that v1 diagnosis.
 
 **Action:** I wrote a narrative pivot: v1 is not a finished alpha product; it
 is a complete research platform that exposes implementation drag, missing
-market-cap attribution inputs, and the need for a v2 redesign. Then I separated
+market-cap attribution inputs, and the need for a V5 construction redesign. Then I
+separated
 the public story into two connected tracks: v1 as the research diagnosis and v4
 as an engineering candidate with explicit launch blockers.
 
@@ -119,3 +123,22 @@ years, with mean selected-test Sharpe around 0.95. The test also exposed weak
 windows: 2021 was negative and 2024 was near flat. That made the project
 stronger because the evidence improved without losing the caution around live
 alpha claims.
+
+## Story G: Factor Discipline On `week_52_high`
+
+**Situation:** `week_52_high` was an intuitive trend-style factor, but the
+leave-one-out ablation showed that dropping it improved no-cost combination
+Sharpe by 0.07.
+
+**Task:** I needed to avoid keeping a factor just because it sounded standard,
+while also avoiding a one-off decision based only on the no-cost combination
+layer.
+
+**Action:** I promoted the finding into the V5 roadmap. The planned optimizer
+loop compares keeping, dropping, half-weighting, and orthogonalizing
+`week_52_high` against momentum, then evaluates whether the decision still
+improves net cost-aware portfolio performance.
+
+**Result:** The project shows research discipline: intuitive factors still
+need evidence, and factor decisions should be made at the portfolio level after
+costs, turnover, and signal conflict are measured.
