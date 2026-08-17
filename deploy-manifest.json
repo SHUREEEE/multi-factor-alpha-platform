@@ -1,0 +1,67 @@
+{
+  "generated_at_utc": "2026-08-17T18:35:05.523304+00:00",
+  "public_url": "https://shureeee.github.io/multi-factor-alpha-platform/",
+  "publication_scope": "showcase page, display data snapshot, visual asset, and public main-branch report links only",
+  "files": {
+    ".nojekyll": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "404.html": {
+      "bytes": 473,
+      "sha256": "8ec6b2ea139f1357c57771428c51060401c22c170bcf883a25192be4a1adcd42"
+    },
+    "app-enhance.js": {
+      "bytes": 2746,
+      "sha256": "c6284ed733b4fac483cd9b2929e297483109878d871c6d2f84fe90845e3c0065"
+    },
+    "app-main.js": {
+      "bytes": 17733,
+      "sha256": "3b49544da348d4fccea95cdca7386f2221d2c34632604fdc8cffac38dfbe4980"
+    },
+    "app.js": {
+      "bytes": 737,
+      "sha256": "b48a14b2beba7ce95bc0297f9c66c513d716d4c43c006b3c2a992deaaad48f7f"
+    },
+    "assets/favicon.svg": {
+      "bytes": 247,
+      "sha256": "1a52b98007a8a837fa7d21cabfe2147c7b7041c67af168d6322e091d1a2ceb62"
+    },
+    "assets/gross_vs_net_pnl.png": {
+      "bytes": 126016,
+      "sha256": "5bb2ccb29924170fabc20680f670fb3d47ad3f22c4af8689b73d90c16cb9ffdb"
+    },
+    "i18n.js": {
+      "bytes": 23963,
+      "sha256": "b557b196372dd6da42858401c9f898eaf58b9c68a070a6612f9f2da3ef9d182c"
+    },
+    "index.html": {
+      "bytes": 21292,
+      "sha256": "933ad49db8d941495eb78ddbb19a683d082d4edb136d23ca10a5103a204eafe7"
+    },
+    "overrides.css": {
+      "bytes": 4560,
+      "sha256": "feae3e8ceb35821856720bb2b1423f3bc6a2a43ca88ca1d94e79330ecc25e835"
+    },
+    "project-data.js": {
+      "bytes": 25038,
+      "sha256": "09cdedbda0978b05b38eaefdeea09d0570d55d0e14371d519ee5af59e1f16f6a"
+    },
+    "robots.txt": {
+      "bytes": 102,
+      "sha256": "a0e54351f841c6e3912368df9f7cb30740e5c8bc8ec5125f844cf9d3d9018c80"
+    },
+    "site.webmanifest": {
+      "bytes": 313,
+      "sha256": "9f121016bdec06b95d0910c6940ad3220b64bf5e264f7f02446e5b3250358555"
+    },
+    "sitemap.xml": {
+      "bytes": 194,
+      "sha256": "a412752acd813295f942d6f4de950d4b8280a9a8fe9aefd98cc33a40ef3ca26e"
+    },
+    "styles.css": {
+      "bytes": 22453,
+      "sha256": "3b967baf08d5584ef3f784ca51e18b6ad5d8a03d1d1f5e794cb2f7f311a24da8"
+    }
+  }
+}

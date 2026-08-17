@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://shureeee.github.io/multi-factor-alpha-platform/sitemap.xml

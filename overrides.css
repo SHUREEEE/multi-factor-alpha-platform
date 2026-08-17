@@ -1,0 +1,67 @@
+.site-nav { grid-template-columns: 220px minmax(0, 1fr) auto; }
+.language-switch { display: inline-flex; flex: 0 0 auto; gap: 2px; padding: 2px; border: 1px solid rgba(235, 245, 237, .24); border-radius: 4px; background: rgba(255, 255, 255, .04); }
+.language-button { min-width: 34px; height: 25px; padding: 0 6px; color: #899895; background: transparent; border: 0; border-radius: 2px; cursor: pointer; font-family: var(--font-mono); font-size: 9px; }
+.language-button:hover, .language-button:focus-visible { color: #fff; outline: none; }
+.language-button.is-selected { color: #171d1b; background: var(--lime); }
+
+.hero h1, .section-heading h2, .pillar-detail h3, .stage-detail h3, .ledger-main h3, .closeout-inner h2 { text-wrap: balance; overflow-wrap: anywhere; }
+.hero-summary, .section-lede, .signal-note p, .pillar-detail > p, .stage-detail > p, .ledger-main p, .closeout-inner > p { text-wrap: pretty; }
+.section-lede, .signal-note p, .pillar-detail > p, .stage-detail > p, .ledger-main p, .closeout-inner > p:not(.section-kicker) { line-height: 1.75; }
+.stage-copy strong, .stage-copy small { overflow: visible; text-overflow: clip; white-space: normal; overflow-wrap: anywhere; }
+.stage-button { min-height: 66px; }
+.pillar-button strong { overflow-wrap: anywhere; }
+
+.real-data-block { max-width: 1200px; margin: 42px auto 0; padding-top: 26px; border-top: 1px solid var(--line); }
+.chart-heading strong { max-width: 720px; line-height: 1.45; text-wrap: balance; }
+.chart-legend { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 17px; color: var(--ink-soft); font-family: var(--font-mono); font-size: 10px; }
+.chart-legend > span { display: inline-flex; align-items: center; gap: 7px; }
+.legend-line { width: 24px; height: 2px; display: inline-block; flex: 0 0 24px; }
+.legend-line--orange { background: var(--orange); }
+.legend-line--green { background: var(--green); }
+.legend-line--blue { background: var(--blue); }
+.chart-canvas-wrap { position: relative; min-width: 0; margin-top: 13px; background: rgba(255, 255, 255, .45); border: 1px solid var(--line); }
+#window-chart { width: 100%; height: 270px; display: block; margin: 0; }
+.chart-tooltip { position: absolute; z-index: 3; width: 162px; display: flex; flex-direction: column; gap: 3px; padding: 9px 10px; color: #dce9e2; background: rgba(9, 11, 12, .94); border: 1px solid rgba(235, 245, 237, .25); border-radius: 4px; pointer-events: none; font-family: var(--font-mono); font-size: 9px; line-height: 1.45; }
+.chart-tooltip strong { color: #fff; font-weight: 600; }
+.chart-tooltip[hidden], .oos-table[hidden], .chart-axis-note[hidden] { display: none !important; }
+.chart-axis-note { margin-top: 7px; }
+.chart-caption { max-width: 820px; margin-top: 15px; line-height: 1.65; text-wrap: pretty; }
+.data-source { margin: 7px 0 0; color: #92a09e; font-family: var(--font-mono); font-size: 9px; line-height: 1.55; overflow-wrap: anywhere; }
+.oos-table { margin-top: 16px; overflow-x: auto; border: 1px solid var(--line); background: rgba(255, 255, 255, .52); }
+.oos-table table { width: 100%; min-width: 690px; border-collapse: collapse; }
+.oos-table th, .oos-table td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: right; font-family: var(--font-mono); font-size: 10px; white-space: nowrap; }
+.oos-table th { color: var(--muted); background: rgba(233, 236, 231, .72); font-size: 9px; font-weight: 500; text-transform: uppercase; }
+.oos-table th:first-child, .oos-table td:first-child { text-align: left; }
+.oos-table tbody tr:last-child td { border-bottom: 0; }
+
+html[lang="zh-CN"] .section-lede,
+html[lang="zh-CN"] .signal-note p,
+html[lang="zh-CN"] .pillar-detail > p,
+html[lang="zh-CN"] .stage-detail > p,
+html[lang="zh-CN"] .ledger-main p { text-indent: 2em; }
+html[lang="zh-CN"] .hero-summary,
+html[lang="zh-CN"] .hero-decision,
+html[lang="zh-CN"] .closeout-inner > p { text-indent: 0; }
+
+@media (max-width: 1180px) {
+  .nav-state { display: none; }
+  .site-nav { grid-template-columns: 190px minmax(0, 1fr) auto; }
+}
+
+@media (max-width: 820px) {
+  .site-nav { grid-template-columns: 1fr auto; }
+  .language-switch { order: -1; }
+  #window-chart { height: 230px; }
+}
+
+@media (max-width: 560px) {
+  .nav-launch { display: none; }
+  .nav-actions { gap: 6px; }
+  .language-button { min-width: 32px; padding-inline: 5px; }
+  .real-data-block { margin-top: 34px; padding-top: 22px; }
+  .chart-legend { gap: 11px; }
+  #window-chart { height: 210px; }
+  .chart-tooltip { width: 148px; }
+  .segment-control { width: 100%; }
+  .segment-button { flex: 1 1 0; }
+}
