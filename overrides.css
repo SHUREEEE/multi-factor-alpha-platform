@@ -38,7 +38,7 @@ html[lang="zh-CN"] .section-lede,
 html[lang="zh-CN"] .signal-note p,
 html[lang="zh-CN"] .pillar-detail > p,
 html[lang="zh-CN"] .stage-detail > p,
-html[lang="zh-CN"] .ledger-main p { text-indent: 2em; }
+html[lang="zh-CN"] .ledger-main p { text-indent: 0; }
 html[lang="zh-CN"] .hero-summary,
 html[lang="zh-CN"] .hero-decision,
 html[lang="zh-CN"] .closeout-inner > p { text-indent: 0; }
@@ -65,3 +65,12 @@ html[lang="zh-CN"] .closeout-inner > p { text-indent: 0; }
   .segment-control { width: 100%; }
   .segment-button { flex: 1 1 0; }
 }
+
+/* Keep compact research labels readable at desktop and mobile sizes. */
+.nav-link, .hero-button { font-size: 12px; }
+.language-button, .nav-state, .nav-launch, .hero-bottomline, .artifact-topline, .artifact-frame figcaption, .note-number, .inline-link, .chart-axis-note, .data-source, .pillar-button span, .pillar-button small, .pillar-detail-topline, .detail-topline, .pillar-meta small, .system-footline, .stage-number, .stage-status, .detail-state, .detail-label, .ledger-index, .ledger-meta, .site-footer { font-size: 10px; }
+.hero-decision { font-size: 11px; }
+.signal-note p, .chart-caption, .pillar-detail > p, .stage-detail > p, .ledger-main p, .closeout-inner > p { font-size: 13px; }
+.chart-tooltip { font-size: 10px; }
+.oos-table th, .oos-table td { font-size: 11px; }
+.oos-table th { font-size: 10px; }

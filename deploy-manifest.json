@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-08-17T18:35:05.523304+00:00",
+  "generated_at_utc": "2026-08-18T05:38:33.485121+00:00",
   "public_url": "https://shureeee.github.io/multi-factor-alpha-platform/",
   "publication_scope": "showcase page, display data snapshot, visual asset, and public main-branch report links only",
   "files": {
@@ -12,12 +12,12 @@
       "sha256": "8ec6b2ea139f1357c57771428c51060401c22c170bcf883a25192be4a1adcd42"
     },
     "app-enhance.js": {
-      "bytes": 2746,
-      "sha256": "c6284ed733b4fac483cd9b2929e297483109878d871c6d2f84fe90845e3c0065"
+      "bytes": 2772,
+      "sha256": "179223883853d9b15aa746b7941630f2e5950f1c5d19b02039ad857a10687c5a"
     },
     "app-main.js": {
-      "bytes": 17733,
-      "sha256": "3b49544da348d4fccea95cdca7386f2221d2c34632604fdc8cffac38dfbe4980"
+      "bytes": 17707,
+      "sha256": "fd17f782a55f0edbe365c36e2b103a48209cd05c8dff21fbbbe779d38a9b053a"
     },
     "app.js": {
       "bytes": 737,
@@ -32,16 +32,16 @@
       "sha256": "5bb2ccb29924170fabc20680f670fb3d47ad3f22c4af8689b73d90c16cb9ffdb"
     },
     "i18n.js": {
-      "bytes": 23963,
-      "sha256": "b557b196372dd6da42858401c9f898eaf58b9c68a070a6612f9f2da3ef9d182c"
+      "bytes": 23985,
+      "sha256": "d2aa76bd53b8dd9cdf48437fd05871bcd214a3d72d7312cc42c60059f12be245"
     },
     "index.html": {
-      "bytes": 21292,
-      "sha256": "933ad49db8d941495eb78ddbb19a683d082d4edb136d23ca10a5103a204eafe7"
+      "bytes": 21330,
+      "sha256": "6b341b3f8c9fd5d713c28a78e6702c38b14865918d199f26a417733a33ff7f1f"
     },
     "overrides.css": {
-      "bytes": 4560,
-      "sha256": "feae3e8ceb35821856720bb2b1423f3bc6a2a43ca88ca1d94e79330ecc25e835"
+      "bytes": 5374,
+      "sha256": "78cf613e20fcc8d6cfa3b9add978200266b3925c8ed9c262543258c19c9cda5b"
     },
     "project-data.js": {
       "bytes": 25038,

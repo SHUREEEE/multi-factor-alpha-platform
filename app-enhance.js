@@ -43,7 +43,7 @@
     const artifact = document.querySelector('.artifact-topline > span:first-child');
     if (artifact) artifact.textContent = zh ? '产物 / gross_vs_net_pnl.png' : 'Artifact / gross_vs_net_pnl.png';
 
-    const labels = zh ? ['V6.5 净值', 'V6.2 净值', 'SPY'] : ['V6.5 net', 'V6.2 net', 'SPY'];
+    const labels = zh ? ['V6.5 累计收益', 'V6.2 累计收益', 'SPY'] : ['V6.5 cumulative', 'V6.2 cumulative', 'SPY'];
     document.querySelectorAll('#chart-legend > span').forEach((item, index) => {
       const icon = item.querySelector('i');
       item.textContent = '';

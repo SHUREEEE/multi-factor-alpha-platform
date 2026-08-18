@@ -24,7 +24,7 @@
   function applyTranslations() {
     const zh = state.language === 'zh';
     document.documentElement.lang = zh ? 'zh-CN' : 'en';
-    document.title = zh ? '多因子 Alpha 平台 · 让证据说话' : 'Multi-Factor Alpha Platform · Research With Receipts';
+    document.title = zh ? '多因子 Alpha 平台 让证据说话' : 'Multi-Factor Alpha Platform Research With Receipts';
     const meta = document.querySelector('meta[name="description"]');
     if (meta) meta.content = zh ? '多因子 Alpha 平台的双语研究与风险工程展示页面。' : 'A bilingual visual research and risk-engineering showcase for the Multi-Factor Alpha Platform.';
     document.querySelectorAll('[data-i18n]').forEach((element) => {
@@ -147,7 +147,7 @@
     state.chartPoints = points.map((point, index) => Object.assign({}, point, { x:x(index) }));
     const years = [...new Set(points.map((point) => String(point.date).slice(0, 4)))]; const axis = document.querySelector('#chart-axis-note');
     if (axis) { axis.hidden = false; axis.innerHTML = years.map((year) => '<span>' + year + '</span>').join(''); axis.style.gridTemplateColumns = 'repeat(' + Math.max(1, years.length) + ', 1fr)'; }
-    setText('#chart-title', state.language === 'zh' ? '日度累计收益 · V6.5 / V6.2 / SPY' : 'Daily cumulative return · V6.5 / V6.2 / SPY');
+    setText('#chart-title', state.language === 'zh' ? '日度累计收益 V6.5 V6.2 SPY' : 'Daily cumulative return V6.5 V6.2 SPY');
     setText('#chart-caption', text('chart.caption')); setText('#data-source', text('chart.source', { path:(DATA.generatedFrom || {}).v65Daily || 'daily_results.parquet', days:(DATA.metrics || {}).nDays || points.length }));
     const table = document.querySelector('#oos-table'); if (table) table.hidden = true;
   }
@@ -163,7 +163,7 @@
       ctx.fillStyle = value >= 0 ? '#2fa37d' : '#c86562'; ctx.fillRect(barX, top, barWidth, barHeight); ctx.fillStyle = '#38525a'; ctx.fillText(formatPct(value), barX + barWidth / 2, value >= 0 ? top - 7 : top + barHeight + 14); ctx.fillStyle = '#7d8d8a'; ctx.fillText(String(item.window), barX + barWidth / 2, height - 6);
     });
     state.chartPoints = []; const axis = document.querySelector('#chart-axis-note'); if (axis) axis.hidden = true;
-    setText('#chart-title', state.language === 'zh' ? '样本外窗口 · V6.5' : 'Out-of-sample windows · V6.5'); setText('#chart-caption', text('chart.oosFootnote'));
+    setText('#chart-title', state.language === 'zh' ? '样本外窗口 V6.5' : 'Out of sample windows V6.5'); setText('#chart-caption', text('chart.oosFootnote'));
     setText('#data-source', text('chart.source', { path:(DATA.generatedFrom || {}).v65Oos || 'oos_summary.csv', days:windows.reduce((sum, item) => sum + Number(item.nDays || 0), 0) }));
     const table = document.querySelector('#oos-table');
     if (table) {
