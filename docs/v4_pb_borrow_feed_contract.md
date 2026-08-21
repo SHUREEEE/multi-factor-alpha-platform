@@ -2,6 +2,10 @@
 
 Status: INGESTION AND STRICT VALIDATION IMPLEMENTED, REAL EXTERNAL FEED NOT DELIVERED
 
+Operational classification: LIVE FEED PARTIAL. The repository-side ingestion,
+validation, and launch gates are implemented, but no genuine external PB feed
+has been delivered, so this classification does not authorize live launch.
+
 V4 requires a real PB borrow feed before live launch. The replay path uses synthetic borrow assumptions and must not be interpreted as live PB coverage.
 
 Required schema:
