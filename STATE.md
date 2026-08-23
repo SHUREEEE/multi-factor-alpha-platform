@@ -1,6 +1,6 @@
 # Project State
 
-Last updated: 2026-08-16
+Last updated: 2026-08-23
 
 This file is the project-level memory for current facts, decisions, blockers,
 and next priorities. It is not a blanket release approval. Only the primary
@@ -14,6 +14,10 @@ coordinator updates it, serially, after material evidence or a decision.
 - `已验证事实`: The adoption-time audit is recorded in
   `docs/governance_self_audit_2026-08-16.md`.
 - `未知`: No independent Verifier has yet approved the governance adaptation.
+- `已验证事实`: `README.md` now presents V6.5 as the current best research
+  candidate, keeps V5 as a cost-aware diagnostic milestone, and exposes the
+  project governance and claim-boundary entry points. This is a documentation
+  update, not release approval.
 
 ## Current Product And Research State
 
@@ -22,6 +26,7 @@ coordinator updates it, serially, after material evidence or a decision.
 | v1 research platform | `passed` | Research pipeline and weak-result diagnosis are documented; this is not an investability claim. |
 | V4 engineering candidate | `blocked` for live launch | `17 PASS / 0 PARTIAL / 0 FAIL` locally, while `results/v4_launch_go_no_go.json` remains `BLOCKED`. |
 | V5 cost-aware experiment | `passed` as research task | `docs/v5_completion_handoff.md`; selected net Sharpe 0.3245 is not live-ready evidence. |
+| V6.5 TDX US research candidate | `passed` as current research candidate | `docs/v6_tdx_us_research_summary.md`; full-sample net Sharpe 0.91, net annual return 9.68%, max drawdown -11.31%, and 7.50x annual turnover. 2026 YTD fixed-window return remains -0.45%, so this is not live-ready evidence. |
 | Real PB launch evidence | `blocked` | Attested real PB file is absent; strict evidence reports `PB_FEED_STRICT_VALIDATION_FAIL` and `PB_SOURCE_MANIFEST_INVALID`. |
 | Full-universe market-cap attribution | `blocked` | Full 516-name coverage contract is not met; only the documented 416-name subset has restored no-fallback attribution. |
 | Loop governance adoption | `in_progress` | Rules and self-audit are implemented; independent semantic review remains open. |

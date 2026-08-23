@@ -17,9 +17,17 @@ Its contribution is a reproducible system that can separate gross signal from
 implementation drag, block unsupported attribution claims, and show what must
 be fixed before a strategy deserves production language.
 
+The current best research candidate is V6.5, a TDX-derived US-equity
+low-volatility strategy. V5 remains an important cost-aware diagnostic
+milestone, but it is not the final winning version.
+
 For a short reviewer-oriented summary, see
 [`docs/PROJECT_BRIEF.md`](docs/PROJECT_BRIEF.md). For a guided review path,
 see [`docs/REVIEWER_GUIDE.md`](docs/REVIEWER_GUIDE.md).
+
+For current task state, governance rules, and claim boundaries, read
+[`STATE.md`](STATE.md) and
+[`docs/loop_engineering_governance.md`](docs/loop_engineering_governance.md).
 
 ## How to Read This Repo (5-Minute Tour)
 
@@ -28,14 +36,18 @@ see [`docs/REVIEWER_GUIDE.md`](docs/REVIEWER_GUIDE.md).
 2. Read `docs/architecture.md` to understand the seven-pillar platform.
 3. Read `reports/pillar6_7_narrative_pivot.md` for the honest v1 framing.
 4. Read `docs/interview_qa.md` for deep-dive answers.
-5. Read `docs/v5_completion_handoff.md` for the completed V5 experiment and
+5. Read `docs/v6_tdx_us_research_summary.md` for the current V6.5 research
+   candidate and its V6.2/V6.5 sample-window comparison.
+6. Read `docs/v5_completion_handoff.md` for the completed V5 experiment and
    strict real-PB handoff, then use `docs/v5_portfolio_construction_roadmap.md`
-   for the research rationale.
-6. Read `docs/factor_economic_intuition.md` for pure QR factor intuition and
+   for the earlier cost-aware diagnostic rationale.
+7. Read `STATE.md` and `docs/loop_engineering_governance.md` for the current
+   status, authorization boundaries, and release gates.
+8. Read `docs/factor_economic_intuition.md` for pure QR factor intuition and
    failure modes.
-7. Use `docs/career/pure_qr_interview_drill.md` for red-team interview
+9. Use `docs/career/pure_qr_interview_drill.md` for red-team interview
    practice.
-8. Run the Quick Start to reproduce the local artifacts.
+10. Run the Quick Start to reproduce the local artifacts.
 
 ## Version Map
 
@@ -45,6 +57,8 @@ see [`docs/REVIEWER_GUIDE.md`](docs/REVIEWER_GUIDE.md).
 | v2 institutional validation pack | Add institutional-style factor diagnostics, OOS validation, regime splits, factor interaction, and capacity evidence. | Implemented as a reproducible validation pack; not a live-readiness claim. | `config/institutional_validation.yaml`, `scripts/run_institutional_validation.py` |
 | v4 engineering candidate | Add turnover-aware construction, risk controls, acceptance gates, replay, and launch guardrails. | Engineering-ready locally; live launch blocked on real PB borrow feed. | `reports/v4_acceptance_gate.md`, `docs/v4_launch_handoff.md`, `results/v4_launch_go_no_go.json` |
 | v5 cost-aware portfolio experiments | Test turnover penalties, no-trade bands, softer neutralization, explicit costs, and `week_52_high` variants on realized stock returns. | Full 2014-2024 experiment complete; research candidate selected, but not investable or live-ready proof. | `docs/v5_completion_handoff.md`, `results/v5_portfolio_experiments/v5_experiment_report.md` |
+| v6.5 TDX US research candidate | Replace the fixed universe with a TDX-derived liquid US universe and retain only the two positive low-volatility sleeves after V6 factor diagnosis. | Current best research candidate; not live-ready. | `docs/v6_tdx_us_research_summary.md`, `results/v6_tdx_us_summary.csv`, `results/v6_tdx_us_oos_summary.csv` |
+| Loop Engineering governance | Keep research, validation, integration, publication, and live-trading authority as separate gates. | Adopted as a project-specific baseline; independent semantic review still open. | `STATE.md`, `docs/loop_engineering_governance.md`, `docs/governance_self_audit_2026-08-16.md` |
 | Factor economic intuition | Explain why factors should work, when they fail, how signal conflict is handled, and why alpha must survive costs. | Interview prep for pure QR roles. | `docs/factor_economic_intuition.md` |
 | Public portfolio package | Present the project honestly for interview/review use. | Resume-ready; GitHub release checklist documented. | `docs/PROJECT_BRIEF.md`, `docs/REVIEWER_GUIDE.md`, `docs/career/` |
 
@@ -60,6 +74,34 @@ NAV series; it is included to make the implementation drag visible without
 overstating the available artifact.
 
 ## Headline Results (Honest)
+
+### V6.5 TDX US Research Candidate
+
+| Metric | Value | Source |
+| --- | ---: | --- |
+| Core universe | 2,214 stocks | `results/tdx_us_v6_core/universe.csv` |
+| Full-sample window | 2022-09-26 to 2026-07-17 | `docs/v6_tdx_us_research_summary.md` |
+| Net total return | 41.95% | `results/v6_tdx_us_summary.csv` |
+| Net annual return | 9.68% | `results/v6_tdx_us_summary.csv` |
+| Net Sharpe | 0.91 | `results/v6_tdx_us_summary.csv` |
+| Max drawdown | -11.31% | `results/v6_tdx_us_summary.csv` |
+| Annual turnover | 7.50x | `results/v6_tdx_us_summary.csv` |
+| Fixed-window stitched return | 31.62% versus V6.2 at 18.51% | `results/v6_tdx_us_oos_summary.csv` |
+| 2026 YTD fixed-window return | -0.45% | `results/v6_tdx_us_oos_summary.csv` |
+
+V6.5 is the current best research candidate. The key improvement was not a
+new market-timing overlay; V6.3 and V6.4 regime gates were rejected. The
+successful change was to remove the short-term reversal and orthogonalized
+52-week-high sleeves after 2026 factor diagnostics showed that both were
+negative and high-turnover. V6.5 keeps the realized-volatility and
+idiosyncratic-volatility sleeves, which materially improved the full sample
+and all tested annual windows.
+
+This is still a research candidate, not a live or investable strategy. The
+remaining blockers include verified adjusted or total-return prices,
+point-in-time universe membership, historical security-level borrow
+availability, wider untouched forward data, and paper trading under executable
+order constraints.
 
 ### v1 Research Result
 
