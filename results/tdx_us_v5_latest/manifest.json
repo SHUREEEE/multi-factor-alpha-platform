@@ -1,7 +1,7 @@
 {
   "generated_at_utc": "2026-07-20T10:21:15.489722+00:00",
-  "tdx_root": "F:\\programs\\new_tdx",
-  "universe_file": "F:\\project\\multi-factor-alpha-platform\\results\\pillar5_artifacts\\v3_sector_map.csv",
+  "tdx_root": "<TDX_ROOT>",
+  "universe_file": "results/pillar5_artifacts/v3_sector_map.csv",
   "scenario": {
     "name": "orthogonalized_week52_cost_aware",
     "week_52_high_weight": 1.0,

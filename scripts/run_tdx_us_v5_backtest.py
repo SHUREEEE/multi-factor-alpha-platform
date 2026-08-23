@@ -19,6 +19,7 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from scripts.run_tdx_v5_backtest import CONFIG, SCENARIO, _quantile_weights, _row_residual, _row_zscore
+from scripts.manifest_utils import portable_manifest_path
 from scripts.run_v5_portfolio_experiments import _evaluate_portfolio, _optimize_panel
 
 
@@ -116,8 +117,8 @@ def run(tdx_root: Path, universe_path: Path, output: Path, start_date: str | Non
     (output / "metrics.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     manifest = {
         "generated_at_utc": datetime.now(UTC).isoformat(),
-        "tdx_root": str(tdx_root.resolve()),
-        "universe_file": str(universe_path.resolve()),
+        "tdx_root": portable_manifest_path(tdx_root, PROJECT_ROOT, "TDX_ROOT"),
+        "universe_file": portable_manifest_path(universe_path, PROJECT_ROOT, "UNIVERSE_FILE"),
         "scenario": SCENARIO,
         "cost_config": CONFIG,
         "tdx_symbol_mapping": mapping,

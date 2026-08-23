@@ -102,7 +102,7 @@ Universe   Data   Factors   Combination   Portfolio   Backtest   Attribution
 所有命令默认在项目根目录执行：
 
 ```powershell
-F:\project\multi-factor-alpha-platform
+Set-Location <PROJECT_ROOT>
 ```
 
 检查 Python：

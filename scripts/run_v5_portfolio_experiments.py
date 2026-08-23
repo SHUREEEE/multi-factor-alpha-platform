@@ -22,6 +22,7 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from src.backtest.pnl import compute_metrics, compute_pnl
 from src.portfolio.v5 import V5OptimizationConfig, optimize_cost_aware_weights
+from scripts.manifest_utils import portable_manifest_path
 
 
 FACTOR_NAMES = ["short_term_reversal", "idiosyncratic_vol", "realized_vol", "week_52_high"]
@@ -345,20 +346,27 @@ def _manifest(
     sector_path: Path,
     selected: pd.Series,
 ) -> dict[str, object]:
+    manifest_config = dict(config)
+    manifest_config["factor_file"] = portable_manifest_path(factor_path, PROJECT_ROOT, "FACTOR_FILE")
+    manifest_config["price_file"] = portable_manifest_path(price_path, PROJECT_ROOT, "PRICE_FILE")
+    manifest_config["sector_file"] = portable_manifest_path(sector_path, PROJECT_ROOT, "SECTOR_FILE")
+    if "output_dir" in manifest_config:
+        output_path = _project_path(str(manifest_config["output_dir"]))
+        manifest_config["output_dir"] = portable_manifest_path(output_path, PROJECT_ROOT, "OUTPUT_DIR")
     return {
         "workflow": "v5_portfolio_experiments",
         "generated_at_utc": datetime.now(UTC).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
-        "factor_file": str(factor_path),
+        "factor_file": portable_manifest_path(factor_path, PROJECT_ROOT, "FACTOR_FILE"),
         "factor_file_sha256": _sha256(factor_path),
-        "price_file": str(price_path),
+        "price_file": portable_manifest_path(price_path, PROJECT_ROOT, "PRICE_FILE"),
         "price_file_sha256": _sha256(price_path),
-        "sector_file": str(sector_path),
+        "sector_file": portable_manifest_path(sector_path, PROJECT_ROOT, "SECTOR_FILE"),
         "sector_file_sha256": _sha256(sector_path),
         "selected_scenario": str(selected["scenario"]),
         "selected_acceptance_pass": bool(selected["acceptance_pass"]),
         "borrow_cost_mode": "historical_proxy",
         "live_readiness_claim": False,
-        "config": config,
+        "config": manifest_config,
     }
 
 

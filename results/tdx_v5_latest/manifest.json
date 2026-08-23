@@ -1,6 +1,6 @@
 {
   "generated_at_utc": "2026-07-20T08:38:36.659263+00:00",
-  "tdx_root": "F:\\programs\\new_tdx",
+  "tdx_root": "<TDX_ROOT>",
   "scenario": {
     "name": "orthogonalized_week52_cost_aware",
     "week_52_high_weight": 1.0,

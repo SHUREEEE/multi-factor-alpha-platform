@@ -19,6 +19,7 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from scripts.run_v5_portfolio_experiments import _evaluate_portfolio, _optimize_panel
+from scripts.manifest_utils import portable_manifest_path
 
 
 DAY_RECORD = struct.Struct("<IIIIIfII")
@@ -136,7 +137,7 @@ def run(tdx_root: Path, output: Path, start_date: str | None, end_date: str | No
     (output / "metrics.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
     manifest = {
         "generated_at_utc": datetime.now(UTC).isoformat(),
-        "tdx_root": str(tdx_root.resolve()),
+        "tdx_root": portable_manifest_path(tdx_root, PROJECT_ROOT, "TDX_ROOT"),
         "scenario": SCENARIO,
         "cost_config": CONFIG,
         "universe": "Shanghai, Shenzhen and Beijing ordinary shares by code prefix",

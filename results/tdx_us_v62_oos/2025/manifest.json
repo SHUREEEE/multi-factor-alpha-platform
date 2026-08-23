@@ -1,7 +1,7 @@
 {
   "generated_at_utc": "2026-07-20T16:32:50.183061+00:00",
-  "tdx_root": "F:\\programs\\new_tdx",
-  "universe_file": "F:\\project\\multi-factor-alpha-platform\\results\\tdx_us_v6_core\\universe.csv",
+  "tdx_root": "<TDX_ROOT>",
+  "universe_file": "results/tdx_us_v6_core/universe.csv",
   "scenario": {
     "name": "v62_factor_half_life_multifrequency",
     "week_52_high_weight": 1.0,

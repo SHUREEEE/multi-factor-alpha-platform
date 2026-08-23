@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+
 import numpy as np
 import pandas as pd
 
@@ -84,3 +86,8 @@ def test_v5_experiment_smoke_writes_selected_candidate(tmp_path) -> None:
     assert (output / "v5_experiment_summary.csv").exists()
     assert (output / "v5_experiment_report.md").exists()
     assert (output / "v5_selected_weights.parquet").exists()
+    manifest = json.loads((output / "v5_experiment_manifest.json").read_text(encoding="utf-8"))
+    assert manifest["factor_file"] == "<FACTOR_FILE>"
+    assert manifest["price_file"] == "<PRICE_FILE>"
+    assert manifest["sector_file"] == "<SECTOR_FILE>"
+    assert manifest["config"]["output_dir"] == "<OUTPUT_DIR>"

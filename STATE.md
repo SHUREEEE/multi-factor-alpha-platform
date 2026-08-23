@@ -1,6 +1,6 @@
 # Project State
 
-Last updated: 2026-08-23
+Last updated: 2026-08-24
 
 This file is the project-level memory for current facts, decisions, blockers,
 and next priorities. It is not a blanket release approval. Only the primary
@@ -18,6 +18,13 @@ coordinator updates it, serially, after material evidence or a decision.
   candidate, keeps V5 as a cost-aware diagnostic milestone, and exposes the
   project governance and claim-boundary entry points. This is a documentation
   update, not release approval.
+- `决策`: On 2026-08-24 the product owner explicitly authorized the three
+  TDX-derived universe CSV files listed in `docs/data_policy.md` for public
+  distribution in this repository. This is not blanket vendor-data, research,
+  investment, deployment, or live-trading approval.
+- `已验证事实`: Public V5/V6 docs and research manifests use repository-relative
+  paths or stable external-data labels instead of local machine paths.
+
 
 ## Current Product And Research State
 

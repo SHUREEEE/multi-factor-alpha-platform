@@ -16,7 +16,7 @@ slightly negative at -0.45%, so the strategy is not described as live-ready.
 
 ## Data And Universe
 
-- Source: local TDX installation under `F:\programs\new_tdx`.
+- Source: local TDX installation supplied through the `TDX_ROOT` environment variable.
 - US daily bars: `vipdoc\ds\lday`.
 - Latest tested date: 2026-07-17.
 - TDX `.day` US prices are raw closes rather than a verified total-return
@@ -91,7 +91,7 @@ the strategy still trails the long-only SPY benchmark over the broader study.
 Build the TDX-derived universe and V6 core universe:
 
 ```powershell
-python scripts\build_tdx_us_universe.py --tdx-root F:\programs\new_tdx --output results\tdx_us_v5_full_universe\universe.csv --audit results\tdx_us_v5_full_universe\universe_audit.json
+python scripts\build_tdx_us_universe.py --tdx-root $env:TDX_ROOT --output results\tdx_us_v5_full_universe\universe.csv --audit results\tdx_us_v5_full_universe\universe_audit.json
 python scripts\build_tdx_us_v6_universe.py
 ```
 
@@ -99,10 +99,10 @@ Run the accepted V6.2 baseline, factor diagnostic, V6.5, and V6.5 annual
 validation:
 
 ```powershell
-python scripts\run_tdx_us_v62_core.py --tdx-root F:\programs\new_tdx
-python scripts\diagnose_tdx_us_v62_factors_2026.py --tdx-root F:\programs\new_tdx
-python scripts\run_tdx_us_v65_lowvol.py --tdx-root F:\programs\new_tdx
-python scripts\run_tdx_us_v65_oos.py --tdx-root F:\programs\new_tdx
+python scripts\run_tdx_us_v62_core.py --tdx-root $env:TDX_ROOT
+python scripts\diagnose_tdx_us_v62_factors_2026.py --tdx-root $env:TDX_ROOT
+python scripts\run_tdx_us_v65_lowvol.py --tdx-root $env:TDX_ROOT
+python scripts\run_tdx_us_v65_oos.py --tdx-root $env:TDX_ROOT
 ```
 
 ## Research Boundary

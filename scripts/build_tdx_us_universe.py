@@ -7,9 +7,16 @@ import json
 from pathlib import Path
 import re
 import struct
+import sys
 
 import numpy as np
 import pandas as pd
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from scripts.manifest_utils import portable_manifest_path
 
 
 RECORD = struct.Struct("<IfffffII")
@@ -104,7 +111,7 @@ def build_universe(tdx_root: Path, min_bars: int, min_price: float, min_dollar_v
             )
     frame = pd.DataFrame(rows).sort_values("ticker").reset_index(drop=True)
     audit = {
-        "source": str(tdx_root.resolve()),
+        "source": portable_manifest_path(tdx_root, PROJECT_ROOT, "TDX_ROOT"),
         "latest_date": str(latest_date),
         "non_etf_block_candidates": len(candidates),
         "explicit_etf_symbols_excluded": len(etfs),
