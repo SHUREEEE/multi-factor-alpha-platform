@@ -624,10 +624,18 @@ def _max_drawdown(returns: pd.Series) -> float:
     return float((wealth / wealth.cummax() - 1.0).min())
 
 
+def _manifest_path(path: Path) -> str:
+    resolved = path.resolve()
+    try:
+        return str(resolved.relative_to(ROOT))
+    except ValueError:
+        return str(resolved)
+
+
 def _manifest(config: dict[str, object], output_dir: Path) -> dict[str, object]:
     return {
         "version": "v2 Institutional Research Validation Pack",
-        "output_dir": str(output_dir.relative_to(ROOT)),
+        "output_dir": _manifest_path(output_dir),
         "price_only_default": True,
         "fundamentals_status": "full_universe_coverage_gated; market_cap_ready_subset_restored_without_equal_cap_fallback",
         "market_cap_ready_attribution": "results/market_cap_ready_attribution",

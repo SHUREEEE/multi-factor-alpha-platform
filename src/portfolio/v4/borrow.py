@@ -180,7 +180,7 @@ def apply_pb_borrow_caps(
 
     post_block_short_abs = _short_abs(enforced)
     post_active_shorts = post_block_short_abs[post_block_short_abs > 0.0]
-    htb_flags = aligned["htb_flag"].fillna(False).astype(bool)
+    htb_flags = aligned["htb_flag"].astype("boolean").fillna(False).astype(bool)
     htb_symbols = sorted([symbol for symbol in active_shorts.index if bool(htb_flags.get(symbol, False))])
     htb_share = _htb_share(post_active_shorts, htb_symbols)
     htb_cap_pass = htb_share <= htb_notional_cap + 1e-12

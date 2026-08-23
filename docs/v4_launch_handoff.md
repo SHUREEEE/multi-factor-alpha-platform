@@ -33,7 +33,8 @@ The local pipeline can:
 
 ## External Launch Blocker
 
-Live launch remains blocked until the real PB borrow feed is delivered and wired.
+The PB-feed live wiring workflow is repository-complete but remains externally
+blocked until the real PB borrow feed is delivered and wired.
 
 Required external evidence:
 
