@@ -41,3 +41,13 @@ The formal Barra-style attribution path requires a positive daily market-cap
 panel. The current public narrative keeps this limitation explicit: attribution
 fails closed unless a valid `market_cap` panel is supplied, and equal-market-cap
 fallback is reserved for smoke tests only.
+
+## Authorized Public Research Artifacts
+
+- `决策` (2026-08-24): The product owner explicitly authorized public
+  distribution of `results/tdx_us_v5_full_universe/universe.csv`,
+  `results/tdx_us_v6_core/universe.csv`, and
+  `results/tdx_v5_latest/universe_sectors.csv` in this repository.
+- This decision is limited to those three files. It does not authorize other
+  vendor-derived data, external redistribution, investment use, or live
+  trading, and it does not replace any applicable upstream license terms.

@@ -1,0 +1,67 @@
+factor_file: data/factor_data/factors_sector_neutral.parquet
+price_file: data/processed/prices.parquet
+sector_file: results/pillar5_artifacts/v3_sector_map.csv
+output_dir: results/v5_portfolio_experiments
+portfolio_size_usd: 25000000
+linear_cost_bps: 5.0
+impact_coefficient: 0.10
+borrow_cost_bps_annual: 50.0
+beta_window: 60
+adv_window: 20
+n_quantiles: 10
+
+factor_directions:
+  short_term_reversal: 1.0
+  idiosyncratic_vol: -1.0
+  realized_vol: -1.0
+  week_52_high: -1.0
+
+experiments:
+  - name: baseline_keep_week52
+    week_52_high_weight: 1.0
+    turnover_penalty: 0.0
+    no_trade_band_bps: 0.0
+    neutralization_strength: 1.0
+    beta_neutralization_strength: 1.0
+    sector_net_cap: 0.10
+
+  - name: keep_week52_cost_aware
+    week_52_high_weight: 1.0
+    turnover_penalty: 4.0
+    no_trade_band_bps: 5.0
+    neutralization_strength: 0.75
+    beta_neutralization_strength: 0.50
+    sector_net_cap: 0.10
+
+  - name: drop_week52_cost_aware
+    week_52_high_weight: 0.0
+    turnover_penalty: 4.0
+    no_trade_band_bps: 5.0
+    neutralization_strength: 0.75
+    beta_neutralization_strength: 0.50
+    sector_net_cap: 0.10
+
+  - name: half_week52_cost_aware
+    week_52_high_weight: 0.5
+    turnover_penalty: 4.0
+    no_trade_band_bps: 5.0
+    neutralization_strength: 0.75
+    beta_neutralization_strength: 0.50
+    sector_net_cap: 0.10
+
+  - name: orthogonalized_week52_cost_aware
+    week_52_high_weight: 1.0
+    orthogonalize_week_52_high_to_momentum: true
+    turnover_penalty: 4.0
+    no_trade_band_bps: 5.0
+    neutralization_strength: 0.75
+    beta_neutralization_strength: 0.50
+    sector_net_cap: 0.10
+
+  - name: drop_week52_low_turnover_soft_neutral
+    week_52_high_weight: 0.0
+    turnover_penalty: 12.0
+    no_trade_band_bps: 10.0
+    neutralization_strength: 0.50
+    beta_neutralization_strength: 0.50
+    sector_net_cap: 0.15

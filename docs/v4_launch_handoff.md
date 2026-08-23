@@ -11,6 +11,7 @@ Status: ENGINEERING READY, LIVE LAUNCH BLOCKED ON PB BORROW FEED
 - Prod-loader scaffold: `scripts/run_v4_pipeline.py --inputs-prod`
 - Live readiness checklist: `reports/v4_live_readiness_checklist.md`
 - Launch evidence bundle wrapper: `scripts/build_v4_launch_evidence_bundle.py`
+- Strict real-source ingestion/evidence: `scripts/ingest_pb_borrow_feed.py`, `scripts/run_real_pb_launch_evidence.py`
 - Launch go/no-go guard: `scripts/check_v4_launch_go_no_go.py`
 - Current go/no-go artifact: `results/v4_launch_go_no_go.json`
 
@@ -32,7 +33,8 @@ The local pipeline can:
 
 ## External Launch Blocker
 
-Live launch remains blocked until the real PB borrow feed is delivered and wired.
+The PB-feed live wiring workflow is repository-complete but remains externally
+blocked until the real PB borrow feed is delivered and wired.
 
 Required external evidence:
 
@@ -55,4 +57,14 @@ Synthetic borrow in replay is acceptable for E1 evaluation only. It is not live 
 
 ## Next Authorized Action
 
-The next workflow should be a PB-feed live wiring workflow. Its only purpose is to replace the synthetic borrow assumption with real PB feed ingestion, run `scripts/build_v4_launch_evidence_bundle.py --borrow-feed <path>`, and update `reports/v4_live_readiness_checklist.md` only if the feed passes schema and freshness checks and the bundle reports `READY`.
+The repository-side PB wiring is implemented. The next authorized action is to
+deliver the genuine vendor file, map it with
+`config/pb_borrow_feed_mapping.example.yaml`, run
+`scripts/ingest_pb_borrow_feed.py --attest-real-pb-source`, and then run
+`scripts/run_real_pb_launch_evidence.py`.
+
+Update `reports/v4_live_readiness_checklist.md` only if the strict evidence
+reports `READY`. The current
+`results/real_pb_launch_evidence/real_pb_launch_evidence.json` is correctly
+`BLOCKED` because no real external PB file or attested ingestion manifest is
+present.

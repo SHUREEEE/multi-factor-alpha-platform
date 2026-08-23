@@ -1,6 +1,6 @@
 # V4 PB Borrow Feed Contract
 
-Status: CONTRACT READY, LIVE FEED PARTIAL
+Status: INGESTION AND STRICT VALIDATION IMPLEMENTED, REAL EXTERNAL FEED NOT DELIVERED
 
 V4 requires a real PB borrow feed before live launch. The replay path uses synthetic borrow assumptions and must not be interpreted as live PB coverage.
 
@@ -16,7 +16,22 @@ Required schema:
 | `htb_flag` | boolean-like | yes |
 | `feed_timestamp_utc` | timestamp UTC | yes |
 
-Validation is implemented by `src.portfolio.v4.borrow.validate_pb_borrow_feed_schema` and raises `BorrowFeedSchemaError` on schema failure. The standalone validator can be run before a pipeline dry-run:
+Vendor feeds are normalized through
+`config/pb_borrow_feed_mapping.example.yaml`. The ingestion command converts
+vendor columns and units, writes a canonical CSV/Parquet file, records source
+and canonical SHA256 hashes, and requires an explicit real-source attestation:
+
+```powershell
+python scripts\ingest_pb_borrow_feed.py --source <vendor_pb_file> --mapping <mapping.yaml> --output data\raw\pb_borrow_current.parquet --manifest results\real_pb_launch_evidence\pb_ingestion_manifest.json --source-name <pb_name> --attest-real-pb-source
+```
+
+The attestation flag must never be used for generated, synthetic, or fixture
+data.
+
+Validation is implemented by `src.portfolio.v4.borrow.validate_pb_borrow_feed_schema`
+and the stricter `src.portfolio.v5.pb_feed` source/range checks. Schema failure
+raises `BorrowFeedSchemaError`. The standalone validator can be run before a
+pipeline dry-run:
 
 ```powershell
 python scripts\validate_v4_pb_feed.py --asof 2026-05-30 --borrow-feed <pb_borrow_feed.csv> --v3-cache-dir results\pillar5_artifacts --output results\v4_artifacts\pb_borrow_validation.json
@@ -44,6 +59,20 @@ Launch evidence bundle command:
 python scripts\build_v4_launch_evidence_bundle.py --asof 2026-05-30 --config config\v4.yaml --output results\v4_launch_evidence --borrow-feed <pb_borrow_feed.csv> --v3-cache-dir results\pillar5_artifacts
 ```
 
-The bundle command runs the PB-gated dry-run, evaluates `scripts\check_v4_launch_go_no_go.py`, and writes `v4_launch_evidence_bundle.json`. The bundle must report `READY` before live readiness can be updated.
+The bundle command runs the PB-gated dry-run, evaluates
+`scripts\check_v4_launch_go_no_go.py`, and writes
+`v4_launch_evidence_bundle.json`.
 
-Live readiness remains PARTIAL until the production PB file delivery, monitoring owner, and daily freshness SLA are wired outside this repository scaffold.
+For an externally delivered feed, use the strict source-attested wrapper:
+
+```powershell
+python scripts\run_real_pb_launch_evidence.py --asof <trading_date> --config config\v4.yaml --output results\real_pb_launch_evidence --borrow-feed data\raw\pb_borrow_current.parquet --ingestion-manifest results\real_pb_launch_evidence\pb_ingestion_manifest.json --v3-cache-dir results\pillar5_artifacts
+```
+
+It verifies the manifest hash and attestation, dates, ranges, timestamps,
+freshness, active-short coverage, nonzero locates, and the PB-gated V4 dry run.
+Only a `READY` result can update live readiness.
+
+The repository currently has no real PB/vendor file. Therefore
+`results/real_pb_launch_evidence/real_pb_launch_evidence.json` correctly
+reports `BLOCKED`; fixtures cannot clear this external-data blocker.

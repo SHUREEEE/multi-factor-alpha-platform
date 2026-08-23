@@ -1,0 +1,39 @@
+{
+  "generated_at_utc": "2026-07-20T12:12:02.348143+00:00",
+  "tdx_root": "<TDX_ROOT>",
+  "universe_file": "results/tdx_us_v5_full_universe/universe.csv",
+  "scenario": {
+    "name": "orthogonalized_week52_cost_aware",
+    "week_52_high_weight": 1.0,
+    "orthogonalize_week_52_high_to_momentum": true,
+    "turnover_penalty": 4.0,
+    "no_trade_band_bps": 5.0,
+    "neutralization_strength": 0.75,
+    "beta_neutralization_strength": 0.5,
+    "sector_net_cap": 0.1
+  },
+  "cost_config": {
+    "linear_cost_bps": 5.0,
+    "impact_coefficient": 0.1,
+    "borrow_cost_bps_annual": 50.0,
+    "portfolio_size_usd": 25000000.0,
+    "beta_window": 60,
+    "adv_window": 20,
+    "n_quantiles": 10
+  },
+  "tdx_symbol_mapping": {
+    "BF-B": "BF.B",
+    "BH-A": "BH.A",
+    "BRK-A": "BRK.A",
+    "BRK-B": "BRK.B",
+    "MOG-A": "MOG.A",
+    "PBR-A": "PBR.A",
+    "UHAL-B": "UHAL.B"
+  },
+  "price_adjustment": "raw_close_with_abs_returns_over_35pct_masked",
+  "warnings": [
+    "The local TDX US daily feed contains raw closes; split-sized returns are masked, but dividends and smaller corporate actions remain unadjusted.",
+    "The fixed project universe is current-constituent based and therefore retains survivorship bias.",
+    "Borrow cost is a 50 bps annual proxy; historical security-level borrow availability is unavailable."
+  ]
+}

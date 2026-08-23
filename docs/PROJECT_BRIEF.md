@@ -32,6 +32,10 @@ risk attribution, and production-style launch controls.
    gates, replay evidence, data-integrity checks, drawdown halts, borrow
    constraints, kill-switch runbooks, and a machine-readable launch
    go/no-go guard.
+5. It closes the planned V5 experiment with realized stock returns, explicit
+   cost proxies, turnover penalties, no-trade bands, softer neutralization, and
+   optimizer-level `week_52_high` variants. The resulting metrics are reported
+   without being promoted into an investability claim.
 
 ## Evidence Snapshot
 
@@ -45,10 +49,13 @@ risk attribution, and production-style launch controls.
 | V4 parameter-selected walk-forward | `results/v4_walk_forward_selection_full/v4_walk_forward_selection_report.md` |
 | Factor leave-one-out ablation | `results/factor_ablation/factor_ablation_report.md` |
 | V4 launch handoff | `docs/v4_launch_handoff.md` |
+| V5 experiment and real-PB handoff | `docs/v5_completion_handoff.md` |
+| V5 full-sample artifacts | `results/v5_portfolio_experiments/` |
+| Strict real-PB evidence | `results/real_pb_launch_evidence/real_pb_launch_evidence.json` |
 | Launch go/no-go artifact | `results/v4_launch_go_no_go.json` |
 | Data and artifact policy | `docs/data_policy.md` |
 | Fundamentals ingestion guide | `docs/fundamentals_ingestion_guide.md` |
-| Interview prep | `docs/career/` |
+| Interview prep | `docs/interview_qa.md`, `docs/factor_economic_intuition.md`, `docs/career/` |
 
 ## v1 Research Findings
 
@@ -91,6 +98,28 @@ for replay and engineering evaluation, but live-readiness language requires a
 real PB borrow feed, freshness checks, schema validation, a PB-gated dry run,
 and a `READY` launch evidence bundle.
 
+## V5 Cost-Aware Experiment
+
+The completed V5 run evaluates six scenarios over 2014-2024 using realized
+stock `return_1d`, T+1 alignment, linear trading costs, a square-root impact
+proxy, and a historical borrow-cost proxy.
+
+| Result | Value |
+| --- | ---: |
+| Selected scenario | `orthogonalized_week52_cost_aware` |
+| Net Sharpe | 0.3245 |
+| Net annual return | 2.77% |
+| Max drawdown | -20.81% |
+| Annual turnover | 38.48x |
+| Implementation drag | 0.5831 |
+| Low-turnover alternative | 25.60x turnover, 0.3909 drag |
+
+The selected scenario has the highest net Sharpe among passing V5 scenarios.
+The lower-turnover alternative is retained because it reduces trading and drag
+more decisively. Neither result supports a live-ready or profitable-strategy
+claim. V5's 0.3245 Sharpe is not directly comparable with V4's 1.05 acceptance
+Sharpe because they use different evidence paths.
+
 ## What Not To Claim
 
 - Do not claim the strategy is live-ready.
@@ -102,18 +131,29 @@ and a `READY` launch evidence bundle.
 - Do not treat v4 acceptance gates as out-of-sample proof by themselves.
 - Do not hide v1's weak net Sharpe or high turnover.
 
+## Pure QR Addendum
+
+For pure quant researcher interviews, `docs/factor_economic_intuition.md` explains why each factor could work, when it can fail, how the optimizer should handle signal conflict, and why final alpha must survive realistic costs.
+
 ## Next Work
 
-The next highest-value work is:
+V5 portfolio construction and the strict PB integration path are now
+implemented. The remaining priorities are evidence and research questions, not
+missing repository scaffolding.
 
-1. Add a more complete historical fundamentals vendor to lift the full
-   516-name universe above the 95% daily market-cap coverage contract.
-2. Extend `scripts/run_v4_walk_forward_selection.py` from replay-scaffold
+1. Obtain a genuine PB/vendor borrow file, map it through
+   `config/pb_borrow_feed_mapping.example.yaml`, attest its source, and require
+   strict `READY` evidence before changing launch language.
+2. Compare the highest-Sharpe V5 candidate with the lower-turnover alternative
+   under additional cost, liquidity, and regime stress.
+3. Add a more complete historical fundamentals vendor to lift the full
+   516-name universe above the 95% daily market-cap coverage contract. Until
+   then, no-fallback Barra-style attribution should remain framed as a
+   416-name market-cap-ready subset result.
+4. Extend `scripts/run_v4_walk_forward_selection.py` from replay-scaffold
    parameter selection into a full retraining walk-forward study.
-3. Promote the leave-one-out factor ablation into the V4 optimizer loop,
-   especially reviewing `week_52_high`.
-4. Compare turnover penalties and no-trade bands against implementation drag.
-5. Wire a real PB borrow feed and rerun the launch evidence bundle.
+5. Extend signal-decay-aware holding-period and regime-aware factor-weighting
+   tests beyond the current static V5 scenario grid.
 
 ## Interview Framing
 

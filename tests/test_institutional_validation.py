@@ -143,6 +143,7 @@ def test_institutional_validation_runner_price_only(tmp_path: Path) -> None:
     assert {"raw_ic_mean_1d", "orthogonalized_ic_mean_1d", "orthogonalized_ic_retention"} <= set(orthogonal.columns)
     manifest = json.loads((output_dir / "manifest.json").read_text(encoding="utf-8"))
     assert manifest["price_only_default"] is True
+    assert manifest["output_dir"] == str(output_dir.resolve())
     assert "market_cap_ready_subset_restored" in manifest["fundamentals_status"]
 
 

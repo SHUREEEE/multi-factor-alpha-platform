@@ -1,0 +1,12 @@
+columns:
+  date: business_date
+  symbol: ticker
+  locate_available_shares: available_shares
+  borrow_rate_bps: borrow_fee
+  utilization_pct: utilization
+  htb_flag: hard_to_borrow
+  feed_timestamp_utc: published_at_utc
+
+units:
+  borrow_rate: bps
+  utilization: ratio

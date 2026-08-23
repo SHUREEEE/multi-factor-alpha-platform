@@ -141,7 +141,7 @@ def _prepare_solver_inputs(
         prior = _normalize_to_side_gross(prior, side_total)
     else:
         prior = raw.copy()
-    beta = betas.reindex(raw.index).fillna(0.0).astype(float)
+    beta = pd.to_numeric(betas.reindex(raw.index), errors="raise").fillna(0.0).astype(float)
     return raw, prior, beta
 
 
